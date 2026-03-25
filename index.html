@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Experience 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Poppins',sans-serif;
+  height:100vh;
+  overflow:hidden;
+  background:#000;
+  color:#fff;
+  perspective:1000px;
+}
+
+/* Background glow */
+body::before {
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:linear-gradient(45deg,#ff4e50,#ff6a88,#ff99ac,#ff4e50);
+  background-size:400% 400%;
+  animation:bg 12s ease infinite;
+  filter:blur(100px);
+  opacity:.4;
+}
+@keyframes bg {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.container {
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  transform-style:preserve-3d;
+}
+
+h1 {
+  font-family:'Playfair Display',serif;
+  font-size:4rem;
+  letter-spacing:4px;
+  background:linear-gradient(90deg,#ff9a9e,#fad0c4);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  transform:translateZ(60px);
+}
+
+p { opacity:.85; transform:translateZ(40px); }
+
+/* 3D floating couple art */
+.love-art {
+  position:absolute;
+  bottom:40px;
+  width:220px;
+  height:220px;
+  transform-style:preserve-3d;
+  animation:rotate3d 10s linear infinite;
+}
+
+.love-art img {
+  width:100%;
+  border-radius:20px;
+  box-shadow:0 25px 60px rgba(255,105,135,.5);
+}
+
+@keyframes rotate3d {
+  from { transform:rotateY(0deg); }
+  to { transform:rotateY(360deg); }
+}
+
+/* IMPROVED HEARTS (more visible) */
+.heart {
+  position:absolute;
+  width:22px;
+  height:22px;
+  background:rgba(255,80,120,0.95);
+  transform:rotate(45deg);
+  animation:floatUp linear forwards;
+  filter:drop-shadow(0 0 10px rgba(255,80,120,0.9));
+}
+
+.heart::before,
+.heart::after {
+  content:"";
+  position:absolute;
+  width:22px;
+  height:22px;
+  background:inherit;
+  border-radius:50%;
+}
+
+.heart::before { top:-11px; }
+.heart::after { left:-11px; }
+
+@keyframes floatUp {
+  0%{
+    transform:translateY(100vh) scale(.6) rotate(45deg);
+    opacity:0;
+  }
+  20%{opacity:1}
+  80%{opacity:1}
+  100%{
+    transform:translateY(-10vh) scale(1.4) rotate(45deg);
+    opacity:0;
+  }
+}
+
+.button {
+  margin-top:20px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(90deg,#ff6a88,#ff99ac);
+  color:white;
+  cursor:pointer;
+  transform:translateZ(50px);
+}
+
+.button:hover {
+  transform:translateZ(50px) scale(1.1);
+  box-shadow:0 0 25px rgba(255,105,135,.7);
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>LOVE</h1>
+  <p>Feel the energy. Experience the emotion.</p>
+  <button class="button" onclick="playMusic()">Play Love Vibes</button>
+
+  <div class="love-art">
+    <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7" alt="couple">
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b1b3f.mp3?filename=romantic-background-112191.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function createHeart(){
+  const h=document.createElement('div');
+  h.classList.add('heart');
+  h.style.left=Math.random()*window.innerWidth+'px';
+  h.style.animationDuration=(Math.random()*2+3)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+
+/* Increased frequency for visibility */
+setInterval(createHeart,150);
+
+function playMusic(){
+  document.getElementById('music').play();
+}
+</script>
+
+</body>
+</html>
