@@ -1,172 +1,529 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Love Experience 3D</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
-<style>
-* { margin:0; padding:0; box-sizing:border-box; }
-body {
-  font-family:'Poppins',sans-serif;
-  height:100vh;
-  overflow:hidden;
-  background:#000;
-  color:#fff;
-  perspective:1000px;
-}
-
-/* Background glow */
-body::before {
-  content:"";
-  position:absolute;
-  width:200%;
-  height:200%;
-  background:linear-gradient(45deg,#ff4e50,#ff6a88,#ff99ac,#ff4e50);
-  background-size:400% 400%;
-  animation:bg 12s ease infinite;
-  filter:blur(100px);
-  opacity:.4;
-}
-@keyframes bg {
-  0%{background-position:0% 50%}
-  50%{background-position:100% 50%}
-  100%{background-position:0% 50%}
-}
-
-.container {
-  position:relative;
-  z-index:2;
-  height:100%;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  transform-style:preserve-3d;
-}
-
-h1 {
-  font-family:'Playfair Display',serif;
-  font-size:4rem;
-  letter-spacing:4px;
-  background:linear-gradient(90deg,#ff9a9e,#fad0c4);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  transform:translateZ(60px);
-}
-
-p { opacity:.85; transform:translateZ(40px); }
-
-/* 3D floating couple art */
-.love-art {
-  position:absolute;
-  bottom:40px;
-  width:220px;
-  height:220px;
-  transform-style:preserve-3d;
-  animation:rotate3d 10s linear infinite;
-}
-
-.love-art img {
-  width:100%;
-  border-radius:20px;
-  box-shadow:0 25px 60px rgba(255,105,135,.5);
-}
-
-@keyframes rotate3d {
-  from { transform:rotateY(0deg); }
-  to { transform:rotateY(360deg); }
-}
-
-/* IMPROVED HEARTS (more visible) */
-.heart {
-  position:absolute;
-  width:22px;
-  height:22px;
-  background:rgba(255,80,120,0.95);
-  transform:rotate(45deg);
-  animation:floatUp linear forwards;
-  filter:drop-shadow(0 0 10px rgba(255,80,120,0.9));
-}
-
-.heart::before,
-.heart::after {
-  content:"";
-  position:absolute;
-  width:22px;
-  height:22px;
-  background:inherit;
-  border-radius:50%;
-}
-
-.heart::before { top:-11px; }
-.heart::after { left:-11px; }
-
-@keyframes floatUp {
-  0%{
-    transform:translateY(100vh) scale(.6) rotate(45deg);
-    opacity:0;
-  }
-  20%{opacity:1}
-  80%{opacity:1}
-  100%{
-    transform:translateY(-10vh) scale(1.4) rotate(45deg);
-    opacity:0;
-  }
-}
-
-.button {
-  margin-top:20px;
-  padding:12px 30px;
-  border:none;
-  border-radius:30px;
-  background:linear-gradient(90deg,#ff6a88,#ff99ac);
-  color:white;
-  cursor:pointer;
-  transform:translateZ(50px);
-}
-
-.button:hover {
-  transform:translateZ(50px) scale(1.1);
-  box-shadow:0 0 25px rgba(255,105,135,.7);
-}
-
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martel-Dapine | Premium Clinical Strength Wellness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
 
-<div class="container">
-  <h1>LOVE</h1>
-  <p>Feel the energy. Experience the emotion.</p>
-  <button class="button" onclick="playMusic()">Play Love Vibes</button>
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-2">
+                <span class="text-2xl font-bold tracking-tight text-primary-900">Martel-<span class="text-primary-600">Dapine</span></span>
+            </a>
+            
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-600">
+                <a href="#about" class="hover:text-primary-600 transition">About</a>
+                <a href="#benefits" class="hover:text-primary-600 transition">Benefits</a>
+                <a href="#clinical" class="hover:text-primary-600 transition">Clinical Proof</a>
+                <a href="#reviews" class="hover:text-primary-600 transition">Reviews</a>
+                <a href="#faq" class="hover:text-primary-600 transition">FAQ</a>
+            </div>
 
-  <div class="love-art">
-    <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7" alt="couple">
-  </div>
-</div>
+            <div>
+                <a href="#order" class="bg-primary-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-primary-700 transition shadow-lg shadow-primary-600/20">Order Now</a>
+            </div>
+        </nav>
+    </header>
 
-<audio id="music" loop>
-  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b1b3f.mp3?filename=romantic-background-112191.mp3" type="audio/mp3">
-</audio>
+    <!-- Hero Section -->
+    <section id="hero" class="relative py-16 lg:py-24 overflow-hidden">
+        <!-- Background Image & Overlay Container -->
+        <div class="absolute inset-0 bg-cover bg-center -z-10" style="background-image: url('assets/lab_background.jpg');">
+            <div class="absolute inset-0 bg-white/45"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center relative z-10">
+            
+            <!-- Left Hero Content -->
+            <div class="lg:col-span-7 text-center lg:text-left space-y-6 bg-white/80 backdrop-blur-md p-8 sm:p-10 rounded-3xl border border-white shadow-xl shadow-slate-100/10">
+                <div class="inline-flex items-center space-x-2 bg-primary-100 border border-primary-600/10 text-primary-800 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Doctor Recommended</span>
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                    Premium Relief & Restoration with <span class="text-primary-600">Martel-Dapine</span>
+                </h1>
+                
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    Experience clinically validated wellness. Martel-Dapine delivers rapid-absorption, prescription-strength support for daily bodily relief and long-term joint health.
+                </p>
 
-<script>
-function createHeart(){
-  const h=document.createElement('div');
-  h.classList.add('heart');
-  h.style.left=Math.random()*window.innerWidth+'px';
-  h.style.animationDuration=(Math.random()*2+3)+'s';
-  document.body.appendChild(h);
-  setTimeout(()=>h.remove(),6000);
-}
+                <!-- Key highlights list -->
+                <div class="grid grid-cols-2 gap-4 max-w-md mx-auto lg:mx-0 py-2">
+                    <div class="flex items-center space-x-3 text-slate-700">
+                        <i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>
+                        <span class="font-medium text-sm">Fast-Acting Relief</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-slate-700">
+                        <i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>
+                        <span class="font-medium text-sm">Prescription Strength</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-slate-700">
+                        <i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>
+                        <span class="font-medium text-sm">100% Non-Habit Forming</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-slate-700">
+                        <i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>
+                        <span class="font-medium text-sm">GMP Certified Quality</span>
+                    </div>
+                </div>
 
-/* Increased frequency for visibility */
-setInterval(createHeart,150);
+                <div class="pt-4 flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                    <a href="#order" class="bg-primary-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-primary-700 transition shadow-lg shadow-primary-600/35 text-center">
+                        Claim Your Bottle Now
+                    </a>
+                    <a href="#benefits" class="bg-white border border-slate-200 text-slate-700 px-8 py-4 rounded-xl font-bold hover:bg-slate-50 transition text-center">
+                        Learn More
+                    </a>
+                </div>
+            </div>
 
-function playMusic(){
-  document.getElementById('music').play();
-}
-</script>
+            <!-- Right Hero Visual -->
+            <div class="lg:col-span-5 flex justify-center relative">
+                <div class="absolute inset-0 bg-primary-600/10 rounded-full blur-3xl -z-10 scale-95"></div>
+                <div class="relative bg-white p-6 rounded-3xl shadow-2xl border border-slate-100 max-w-sm">
+                    <img src="assets/martel_dapine.jpg" alt="Martel-Dapine Supplement Bottle" class="w-full h-auto rounded-2xl object-cover">
+                    <!-- Little floating badge -->
+                    <div class="absolute -bottom-4 -left-4 bg-emerald-500 text-white px-4 py-2.5 rounded-2xl font-bold text-xs uppercase tracking-wider flex items-center space-x-2 shadow-lg shadow-emerald-500/20">
+                        <i class="fa-solid fa-certificate"></i>
+                        <span>Clinically Certified</span>
+                    </div>
+                </div>
+            </div>
 
+        </div>
+    </section>
+
+    <!-- Value Propositions / Benefits Section -->
+    <section id="benefits" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Why Choose Martel-Dapine?</h2>
+                <p class="text-slate-600 text-lg">Engineered for maximum efficacy and standard safety. Here is how Martel-Dapine helps restore comfort and mobility to your everyday life.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Benefit card 1 -->
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:border-primary-100 hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-primary-100 text-primary-600 flex items-center justify-center mb-6 group-hover:bg-primary-600 group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-bolt-lightning text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Rapid Absorption</h3>
+                    <p class="text-slate-600 leading-relaxed text-sm">
+                        Featuring our advanced bio-delivery formulation, Martel-Dapine starts dissolving and absorbing rapidly upon ingestion for quick bodily comfort.
+                    </p>
+                </div>
+
+                <!-- Benefit card 2 -->
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:border-primary-100 hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-primary-100 text-primary-600 flex items-center justify-center mb-6 group-hover:bg-primary-600 group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-heart-pulse text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">High Clinical Purity</h3>
+                    <p class="text-slate-600 leading-relaxed text-sm">
+                        Synthesized in state-of-the-art laboratory facilities following rigid safety guidelines, ensuring you get exactly 50mg of prescription-grade active components.
+                    </p>
+                </div>
+
+                <!-- Benefit card 3 -->
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:border-primary-100 hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-primary-100 text-primary-600 flex items-center justify-center mb-6 group-hover:bg-primary-600 group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-feather text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Sustained Daily Wellness</h3>
+                    <p class="text-slate-600 leading-relaxed text-sm">
+                        Supports joint flexibility and muscle recovery, allowing you to maintain an active lifestyle without standard physical limitations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clinical Proof & Quality Standards -->
+    <section id="clinical" class="py-20 bg-slate-50 border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Developed Under Rigid Clinical Standards</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        At Martel Laboratories, security and effectiveness are our highest values. Every batch of Martel-Dapine undergoes comprehensive validation checks.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fa-solid fa-check text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Third-Party Lab Tested</h4>
+                                <p class="text-slate-600 text-sm">Independent audits confirm chemical composition purity and dosage accuracy.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fa-solid fa-check text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Prescription Strength Efficacy</h4>
+                                <p class="text-slate-600 text-sm">Optimally dosed at 50mg tablets for targeted systemic relief.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fa-solid fa-check text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Eco-Friendly & Cruelty-Free Synthesis</h4>
+                                <p class="text-slate-600 text-sm">Sustainable development process with strictly no animal testing.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Graphic Grid -->
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="bg-white p-8 rounded-2xl border border-slate-100 text-center shadow-sm">
+                        <div class="text-4xl sm:text-5xl font-extrabold text-primary-600 mb-2">94%</div>
+                        <p class="font-bold text-slate-800 text-sm mb-1">Efficacy Rate</p>
+                        <p class="text-slate-500 text-xs">Patients reporting significant relief within 30 minutes.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl border border-slate-100 text-center shadow-sm">
+                        <div class="text-4xl sm:text-5xl font-extrabold text-primary-600 mb-2">150k+</div>
+                        <p class="font-bold text-slate-800 text-sm mb-1">Satisfied Patients</p>
+                        <p class="text-slate-500 text-xs"> Bottles shipped and recommended across the country.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl border border-slate-100 text-center shadow-sm">
+                        <div class="text-4xl sm:text-5xl font-extrabold text-primary-600 mb-2">9/10</div>
+                        <p class="font-bold text-slate-800 text-sm mb-1">Doctors Recommend</p>
+                        <p class="text-slate-500 text-xs">Endorsed for non-habit forming joint and pain management.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl border border-slate-100 text-center shadow-sm">
+                        <div class="text-4xl sm:text-5xl font-extrabold text-primary-600 mb-2">Zero</div>
+                        <p class="font-bold text-slate-800 text-sm mb-1">Habit-Forming Elements</p>
+                        <p class="text-slate-500 text-xs">Safe for regular and cyclic daily relief usage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials / Social Proof Section -->
+    <section id="reviews" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">What Our Patients Say</h2>
+                <p class="text-slate-600 text-lg">Real stories from people who recaptured their physical comfort with Martel-Dapine.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-1 text-amber-400 mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 italic text-sm leading-relaxed mb-6">
+                            "I have tried various prescription and over-the-counter options for my knee stiffness. Within a few days of starting Martel-Dapine, I felt a significant change. I can walk down the stairs now without discomfort!"
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 rounded-full bg-primary-200 flex items-center justify-center font-bold text-primary-800">
+                            SR
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Sarah Ryans</h4>
+                            <p class="text-slate-500 text-xs">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-1 text-amber-400 mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 italic text-sm leading-relaxed mb-6">
+                            "As a practitioner, I highly prioritize clean clinical backing. I recommend Martel-Dapine for daily bodily relief because of its excellent high-absorption profile and lack of habit-forming side effects."
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 rounded-full bg-primary-200 flex items-center justify-center font-bold text-primary-800">
+                            DM
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Dr. David Miller, MD</h4>
+                            <p class="text-slate-500 text-xs">Orthopedic Specialist</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-1 text-amber-400 mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 italic text-sm leading-relaxed mb-6">
+                            "I was skeptical initially, but Martel-Dapine 50mg worked beautifully. My post-workout recovery is faster, and the physical soreness that used to linger for days is practically gone."
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 rounded-full bg-primary-200 flex items-center justify-center font-bold text-primary-800">
+                            JT
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Jason Turner</h4>
+                            <p class="text-slate-500 text-xs">Active Athlete</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive FAQ Accordion -->
+    <section id="faq" class="py-20 bg-slate-50 border-t border-slate-100">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 space-y-4">
+                <h2 class="text-3xl font-bold text-slate-900">Frequently Asked Questions</h2>
+                <p class="text-slate-600">Have questions about Martel-Dapine? Find clear answers below.</p>
+            </div>
+
+            <!-- FAQ List -->
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="bg-white border border-slate-200/60 rounded-xl overflow-hidden shadow-sm transition">
+                    <button class="w-full px-6 py-5 text-left font-bold text-slate-900 flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                        <span>What is the standard dosage for Martel-Dapine?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-50 pt-3">
+                            The standard recommended dosage is one 50mg tablet daily, taken orally with a full glass of water, preferably during or after a meal. Consult your healthcare practitioner before adjusting.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="bg-white border border-slate-200/60 rounded-xl overflow-hidden shadow-sm transition">
+                    <button class="w-full px-6 py-5 text-left font-bold text-slate-900 flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                        <span>Is a prescription required to order online?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-50 pt-3">
+                            No, our proprietary synthesis allows us to offer Martel-Dapine over-the-counter for personal use, provided safety guidelines and daily dosage levels are strictly adhered to.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-white border border-slate-200/60 rounded-xl overflow-hidden shadow-sm transition">
+                    <button class="w-full px-6 py-5 text-left font-bold text-slate-900 flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                        <span>Does Martel-Dapine cause any drowsiness or habit-forming effects?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-50 pt-3">
+                            No, Martel-Dapine is specifically formulated to be completely non-habit forming. It does not contain any narcotic, sedative, or sleep-inducing chemical agents, making it perfect for daytime relief.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="bg-white border border-slate-200/60 rounded-xl overflow-hidden shadow-sm transition">
+                    <button class="w-full px-6 py-5 text-left font-bold text-slate-900 flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                        <span>How long does delivery take?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-50 pt-3">
+                            Standard orders are processed within 24 hours. Domestic express shipping takes 2-4 business days. International delivery varies between 7-14 business days.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Purchase / CTA Section -->
+    <section id="order" class="py-24 bg-gradient-to-b from-white to-primary-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <h2 class="text-4xl font-extrabold text-slate-900 leading-tight">Start Your Journey To Physical Comfort Today</h2>
+                    <p class="text-slate-600 text-lg leading-relaxed">
+                        Don't let daily discomfort limit your potential. Claim your bottle of Martel-Dapine 50mg tablets now and receive free priority shipping plus a risk-free 60-day satisfaction guarantee.
+                    </p>
+                    
+                    <div class="inline-flex flex-wrap justify-center lg:justify-start gap-6 pt-4 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                        <span class="flex items-center space-x-1"><i class="fa-solid fa-truck text-emerald-500"></i> <span>Free Shipping</span></span>
+                        <span class="flex items-center space-x-1"><i class="fa-solid fa-rotate-left text-emerald-500"></i> <span>60-Day Guarantee</span></span>
+                        <span class="flex items-center space-x-1"><i class="fa-solid fa-lock text-emerald-500"></i> <span>Secure Checkout</span></span>
+                    </div>
+                </div>
+
+                <!-- Purchase Card -->
+                <div class="lg:col-span-6 max-w-md mx-auto w-full bg-white border border-slate-100 shadow-2xl rounded-3xl p-8 space-y-6 relative">
+                    <div class="absolute top-0 right-8 -translate-y-1/2 bg-amber-500 text-white font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full shadow-lg">
+                        Best Value
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <h3 class="text-2xl font-bold text-slate-900">Martel-Dapine 50mg</h3>
+                        <p class="text-slate-500 text-sm">Clinical strength tablets (60 count bottle)</p>
+                    </div>
+
+                    <div class="flex items-baseline space-x-3">
+                        <span class="text-4xl font-extrabold text-slate-900">$39.99</span>
+                        <span class="text-slate-400 line-through text-lg">$59.99</span>
+                        <span class="text-emerald-500 text-sm font-semibold">Save 33%</span>
+                    </div>
+
+                    <!-- Simple order form simulation -->
+                    <form class="space-y-4" onsubmit="event.preventDefault(); alert('Thank you! This is a demo transaction simulation.');">
+                        <div class="space-y-1">
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Full Name</label>
+                            <input type="text" placeholder="John Doe" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-primary-600 focus:ring-1 focus:ring-primary-600 text-sm">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Shipping Address</label>
+                            <input type="text" placeholder="123 Wellness Way, Suite 100" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-primary-600 focus:ring-1 focus:ring-primary-600 text-sm">
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-primary-600/30 transition text-center flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span>Secure Checkout Now</span>
+                        </button>
+                    </form>
+
+                    <p class="text-center text-xs text-slate-400">By completing checkout you agree to our standard terms & conditions.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-slate-900 text-slate-400 py-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 space-y-12">
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="space-y-4">
+                    <span class="text-2xl font-bold text-white tracking-tight">Martel-<span class="text-primary-600">Dapine</span></span>
+                    <p class="text-xs leading-relaxed text-slate-500">
+                        Synthesizing high-grade wellness formulations since 2018. Standard certified laboratory strength.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-4">Navigations</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#about" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#benefits" class="hover:text-white transition">Benefits</a></li>
+                        <li><a href="#clinical" class="hover:text-white transition">Clinical Standards</a></li>
+                        <li><a href="#reviews" class="hover:text-white transition">Customer Reviews</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-4">Legal Info</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition">Terms & Conditions</a></li>
+                        <li><a href="#" class="hover:text-white transition">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-4">Contact Martel</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><span class="text-slate-300">Support Email:</span> support@martel-dapine.com</li>
+                        <li><span class="text-slate-300">Phone:</span> +1 (800) 555-0199</li>
+                        <li><span class="text-slate-300">HQ:</span> Martel Labs, New York, NY</li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="border-slate-800">
+
+            <div class="space-y-4">
+                <p class="text-xxs uppercase tracking-wider text-slate-500 font-bold">Medical Disclaimer:</p>
+                <p class="text-[11px] leading-relaxed text-slate-500">
+                    Statements regarding dietary supplements or clinical products have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. The medical information on this site is provided as an information resource only, and is not to be used or relied on for any diagnostic or treatment purposes. Please consult your physician before starting any wellness program or taking any daily supplements.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-between items-center pt-6 text-xs text-slate-600">
+                    <p>&copy; 2026 Martel Laboratories Inc. All rights reserved.</p>
+                    <div class="flex space-x-6 mt-4 sm:mt-0">
+                        <a href="#" class="hover:text-white transition"><i class="fa-brands fa-facebook-f text-lg"></i></a>
+                        <a href="#" class="hover:text-white transition"><i class="fa-brands fa-twitter text-lg"></i></a>
+                        <a href="#" class="hover:text-white transition"><i class="fa-brands fa-instagram text-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- JavaScript code for interactive features -->
+    <script>
+        function toggleFAQ(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            // Toggle current FAQ content height
+            if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                content.style.maxHeight = '0px';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                // Close all other FAQs first
+                document.querySelectorAll('#faq .max-h-0, #faq div[style*="max-height"]').forEach((item) => {
+                    if (item !== content) {
+                        item.style.maxHeight = '0px';
+                        const otherIcon = item.previousElementSibling.querySelector('i');
+                        if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+                    }
+                });
+
+                content.style.maxHeight = content.scrollHeight + 'px';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+    </script>
 </body>
 </html>
